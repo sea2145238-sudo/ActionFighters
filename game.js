@@ -976,7 +976,7 @@ function drawPlayerHUD(playerNumber) {
     );
 
     // Health text.
-    ctx.fillStyle = "white";
+    ctx.fillStyle = "black";
     ctx.font = "bold 18px monospace";
     ctx.fillText(
         `HP: ${Math.max(0, hp)} / ${maxHP}`,
