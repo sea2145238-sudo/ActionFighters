@@ -433,9 +433,6 @@ function drawBoost() {
 // HORIZONTAL COLLISION SYSTEM
 // ========================================
 
-// Handles movement for BOTH players.
-// Checks whether a wall lies between the
-// current position and destination.
 
 function movePlayerX(playerNumber, movement) {
 
@@ -516,9 +513,6 @@ function movePlayerX(playerNumber, movement) {
 // VERTICAL COLLISION SYSTEM
 // ========================================
 
-// Uses the previous and next vertical
-// positions to prevent falling or jumping
-// through platforms.
 
 function movePlayerY(playerNumber) {
 
@@ -658,8 +652,6 @@ window.addEventListener("keydown", (e) => {
 
     keyState[e.key] = true;
 
-    // Horizontal movement is handled
-    // inside gameLoop(), not here.
 
     // PLAYER 2 JUMP
     if (
@@ -763,9 +755,6 @@ window.addEventListener("blur", () => {
 // ========================================
 // CONTINUOUS MOVEMENT
 // ========================================
-
-// Both players now use movePlayerX().
-// No separate requestAnimationFrame loops.
 
 function continousMovementPlayer1() {
 
@@ -988,7 +977,7 @@ function drawPlayerHUD(playerNumber) {
 
     // Health text.
     ctx.fillStyle = "white";
-    ctx.font = "bold 16px monospace";
+    ctx.font = "bold 18px monospace";
     ctx.fillText(
         `HP: ${Math.max(0, hp)} / ${maxHP}`,
         x + 25,
@@ -996,7 +985,7 @@ function drawPlayerHUD(playerNumber) {
     );
 
     // Player statistics.
-    ctx.font = "18px monospace";
+    ctx.font = "bold 18px monospace";
 
     const stats = [
         `Kills: ${kills}`,
@@ -1027,7 +1016,7 @@ const CAMERA_ZOOM = 2;
 const VIEW_WIDTH = canvas.width / 2;
 const VIEW_HEIGHT = canvas.height;
 
-// Render the game world through one player's camera.
+
 function renderCamera(playerNumber, viewportX) {
     const playerX = playerNumber === 1
         ? currentplayer1X
@@ -1041,34 +1030,30 @@ function renderCamera(playerNumber, viewportX) {
         ? player1
         : player2;
 
-    // Center the camera on the player's midpoint.
+
     const centerX = playerX + player.width / 2;
     const centerY = playerY + player.height / 2;
 
     ctx.save();
 
-    // Restrict drawing to this player's half.
     ctx.beginPath();
     ctx.rect(viewportX, 0, VIEW_WIDTH, VIEW_HEIGHT);
     ctx.clip();
 
-    // Background fills the entire viewport.
     ctx.fillStyle = "#67bae0";
     ctx.fillRect(viewportX, 0, VIEW_WIDTH, VIEW_HEIGHT);
 
-    // Move the origin to the viewport center.
     ctx.translate(
         viewportX + VIEW_WIDTH / 2,
         VIEW_HEIGHT / 2
     );
 
-    // Zoom in.
     ctx.scale(CAMERA_ZOOM, CAMERA_ZOOM);
 
-    // Center the player in the camera.
+
     ctx.translate(-centerX, -centerY);
 
-    // Draw the shared game world.
+
     drawGround();
     drawBoost();
     drawPlayer1();
@@ -1088,35 +1073,29 @@ function gameLoop() {
         canvas.height
     );
 
-    // Update player movement.
     previousPlayer1X = currentplayer1X;
     continousMovementPlayer1();
 
     previousPlayer2X = currentplayer2X;
     continousMovementPlayer2();
 
-    // Apply physics and collisions.
+
     movePlayerY(1);
     movePlayerY(2);
 
-    // Handle power-ups.
     detectCollisionBoostIntoPlayer1();
     detectCollisionBoostIntoPlayer2();
     detectCollisionBoostIntoGround();
 
-    // Handle deaths and respawning.
+
     detectKill();
 
-    // Render both player cameras.
 	renderCamera(1, 0);
 	renderCamera(2, VIEW_WIDTH);
 
-	// Draw the HUDs after rendering the cameras.
-	// This keeps the HUDs stationary on screen.
 	drawPlayerHUD(1);
 	drawPlayerHUD(2);
 
-    // Draw the split-screen divider.
     ctx.fillStyle = "#111111";
     ctx.fillRect(VIEW_WIDTH - 3, 0, 6, canvas.height);
 
