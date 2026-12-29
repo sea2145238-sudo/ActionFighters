@@ -985,7 +985,7 @@ function drawPlayerHUD(playerNumber) {
     );
 
     // Player statistics.
-	ctx.fillStyle = "white";
+	ctx.fillStyle = "#ffffff";
     ctx.font = "bold 24px monospace";
 
     const stats = [
