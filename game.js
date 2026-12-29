@@ -955,7 +955,7 @@ function drawPlayerHUD(playerNumber) {
 
     // Health bar background.
     ctx.fillStyle = "#444";
-    ctx.fillRect(x + 15, y + 48, 242, 34);
+    ctx.fillRect(x + 15, y + 48, 230, 22);
 
     // Health bar fill.
     const hpPercent = maxHP > 0
@@ -971,8 +971,8 @@ function drawPlayerHUD(playerNumber) {
     ctx.fillRect(
         x + 15,
         y + 48,
-        242 * hpPercent,
-        34
+        230 * hpPercent,
+        22
     );
 
     // Health text.
