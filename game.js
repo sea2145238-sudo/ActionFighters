@@ -955,7 +955,7 @@ function drawPlayerHUD(playerNumber) {
 
     // Health bar background.
     ctx.fillStyle = "#444";
-    ctx.fillRect(x + 15, y + 48, 230, 22);
+    ctx.fillRect(x + 15, y + 48, 242, 34);
 
     // Health bar fill.
     const hpPercent = maxHP > 0
@@ -971,13 +971,13 @@ function drawPlayerHUD(playerNumber) {
     ctx.fillRect(
         x + 15,
         y + 48,
-        230 * hpPercent,
-        22
+        242 * hpPercent,
+        34
     );
 
     // Health text.
     ctx.fillStyle = "black";
-    ctx.font = "bold 18px monospace";
+    ctx.font = "bold 24px monospace";
     ctx.fillText(
         `HP: ${Math.max(0, hp)} / ${maxHP}`,
         x + 25,
@@ -985,7 +985,8 @@ function drawPlayerHUD(playerNumber) {
     );
 
     // Player statistics.
-    ctx.font = "bold 18px monospace";
+	ctx.fillStyle = "white";
+    ctx.font = "bold 24px monospace";
 
     const stats = [
         `Kills: ${kills}`,
