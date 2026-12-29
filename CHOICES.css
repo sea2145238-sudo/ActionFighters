@@ -1,0 +1,84 @@
+	*{
+		margin:0px;
+		font-size:70px;
+	}
+	html{
+		width:3000px;
+		height:2000px;
+		zoom: 30%;
+	}
+	body{
+		background-image: url("Picture3.jpg");
+		background-repeat: no-repeat;
+		background-size: cover;
+		height: 2000px;
+		width: 3000px;
+		}
+	#box1{
+		padding:50px;
+		height:500px;
+		width:1000px;
+		position: absolute;
+		top: 0px;
+		left: 0px;
+		color:white
+	}
+	#box2{
+		padding: 50px;
+		height: 500px;
+		width: 1000px;
+		position: absolute;
+		top: 0px;
+		left: 2000px;
+		color:white
+	}
+	#mini1{
+		padding:25px;
+		height:300px;
+		width:1000px;
+		position: absolute;
+		top: 500px;
+		left: 0px;
+	}
+	#mini2{
+		padding:25px;
+		height:300px;
+		width:1000px;
+		position: absolute;
+		top: 1250px;
+		left: 0px;
+	}
+	#mini3{
+		padding:25px;
+		height:300px;
+		width:1000px;
+		position: absolute;
+		top: 500px;
+		left : 2000px;
+	}
+	#mini4{
+		padding:25px;
+		height:300px;
+		width:1000px;
+		position: absolute;
+		top: 1250px;
+		left : 2000px;
+	}
+	#mini5{
+		padding:50px;
+		height:300px;
+		width:1000px;
+		position: absolute;
+		top: 0px;
+		left : 1000px;
+		color:white
+	}
+	#mini6{
+		padding:50px;
+		height:300px;
+		width:1000px;
+		position: absolute;
+		top: 1000px;
+		left : 1000px;
+		color:white
+	}

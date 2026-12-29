@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CHOOSE YOUR FIGHT</title>
+	<link rel="icon" type="image/png" href="pixil-Frame-0.png">
+	<link rel="stylesheet" href="CHOICES.css">
+</head>
+<script>
+	localStorage.clear();
+	function OnClick (id,value){
+		localStorage.setItem(id,value);
+	}
+	let poi = parseFloat(2/3)
+</script>
+<body>
+<h1 id="box1" >PLAYER 1 SELECT</h1>
+<h1 id="box2" >PLAYER 2 SELECT</h1>
+<p id="mini1">Weapon Player 1: <br><button onclick="OnClick('dmg1', '10');OnClick('rng1', '100');OnClick('knb1','100')">Basic </button><button onclick="OnClick('dmg1', '25');OnClick('rng1', '75');OnClick('knb1','150')">Heavy </button><button onclick="OnClick('dmg1', '5');OnClick('rng1', '150');OnClick('knb1','50')">Light </button></p>
+<p id="mini2">Type Player 1:<br> <button onclick="OnClick('dmgMod1', '1');OnClick('HPtotal1', '100');OnClick('speed1','7.5')">Basic </button><button onclick="OnClick('dmgMod1', `${poi}`);OnClick('HPtotal1', '150');OnClick('speed1','5')">Heavy </button><button onclick="OnClick('dmgMod1', '2');OnClick('HPtotal1', '50');OnClick('speed1','10')">Light </button></p>
+<p id="mini3">Weapon Player 2:<br> <button onclick="OnClick('dmg2', '10');OnClick('rng2', '100');OnClick('knb2','100')">Basic </button><button onclick="OnClick('dmg2', '25');OnClick('rng2', '75');OnClick('knb2','150')">Heavy </button><button onclick="OnClick('dmg2', '5');OnClick('rng2', '150');OnClick('knb2','50')">Light </button></p>
+<p id="mini4">Type Player 2:<br> <button onclick="OnClick('dmgMod2', '1');OnClick('HPtotal2', '100');OnClick('speed2','7.5')">Basic </button><button onclick="OnClick('dmgMod2', `${poi}`);OnClick('HPtotal2', '150');OnClick('speed2','5')">Heavy </button><button onclick="OnClick('dmgMod2', '2');OnClick('HPtotal2', '50');OnClick('speed2','10')">Light </button></p>
+<h1 id="mini5">Stage Select</h1>
+<h1 id="mini6">1</h1>
+</body>
+</html>	
